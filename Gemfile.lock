@@ -46,7 +46,7 @@ GEM
       securerandom (>= 0.3)
       tzinfo (~> 2.0, >= 2.0.5)
       uri (>= 0.13.1)
-    addressable (2.9.1)
+    addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     ast (2.4.3)
     base64 (0.3.0)
@@ -117,6 +117,7 @@ GEM
     method_source (1.1.0)
     milemarker (1.0.2)
       logger
+    mini_portile2 (2.8.9)
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
@@ -129,6 +130,9 @@ GEM
     net-protocol (0.4.0)
       timeout
     nio4r (2.7.5)
+    nokogiri (1.19.5)
+      mini_portile2 (~> 2.8.2)
+      racc (~> 1.4)
     nokogiri (1.19.5-aarch64-linux-gnu)
       racc (~> 1.4)
     nokogiri (1.19.5-arm64-darwin)
@@ -153,7 +157,7 @@ GEM
       coderay (~> 1.1)
       method_source (~> 1.0)
       reline (>= 0.6.0)
-    public_suffix (7.0.5)
+    public_suffix (7.1.0)
     puma (8.0.2)
       nio4r (~> 2.0)
     racc (1.8.1)
@@ -259,6 +263,8 @@ GEM
       faraday-retry
       httpx
       milemarker
+    sqlite3 (2.10.2)
+      mini_portile2 (~> 2.8.0)
     sqlite3 (2.10.2-aarch64-linux-gnu)
     sqlite3 (2.10.2-arm64-darwin)
     sqlite3 (2.10.2-x86_64-linux-gnu)
