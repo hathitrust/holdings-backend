@@ -118,7 +118,7 @@ class HTRecord
     if @marc_record["035"]
       @oclc = @marc_record["035"]["a"].strip
     else
-      raise ArgumentError, "Record rejected for missing 035a (ocn): #{@record}"
+      raise ArgumentError, "Record rejected for missing 035a (ocn): #{@marc_record}"
     end
   end
 
