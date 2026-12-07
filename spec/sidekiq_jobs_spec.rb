@@ -59,6 +59,10 @@ RSpec.describe Jobs::Common do
       })
   end
 
+  # TODO: Sidekiq 8.1.8 will enforce a prohibition on reinitializing Redis connection and fail
+  # with a long winded message:
+  # "An attempt was made to configure Sidekiq Redis with `config.redis = ...` after the
+  # connection pool was already created..."
   it "can batch jobs and call callbacks" do
     Sidekiq::Testing.disable! do
       TestCallback.set_run(false)
