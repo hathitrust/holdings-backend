@@ -7,10 +7,10 @@ GIT
 
 GIT
   remote: https://github.com/hathitrust/hathifiles_database.git
-  revision: 0bccf790534f35bd0a40c300602d7f35385c09a2
+  revision: 5b540fc31ae375065e2ffbd90e6d1bde63bdb8c0
   branch: main
   specs:
-    hathifiles_database (0.5.11)
+    hathifiles_database (1.0.0)
       date_named_file
       dotenv
       ettin
@@ -55,7 +55,7 @@ GEM
     climate_control (1.2.0)
     coderay (1.1.3)
     concurrent-ruby (1.3.8)
-    connection_pool (3.0.2)
+    connection_pool (3.0.3)
     crack (1.0.1)
       bigdecimal
       rexml
@@ -68,16 +68,16 @@ GEM
     dotenv (3.2.0)
     drb (2.2.3)
     dry-cli (1.4.1)
-    dry-files (1.1.0)
+    dry-files (1.2.0)
     dry-inflector (1.3.1)
     erb (6.0.7)
     ettin (1.3.0)
       deep_merge
-    factory_bot (6.6.0)
-      activesupport (>= 6.1.0)
+    factory_bot (6.7.0)
+      activesupport (>= 7.0.0)
     faker (3.8.0)
       i18n (>= 1.8.11, < 2)
-    faraday (2.15.0)
+    faraday (2.15.1)
       faraday-net_http (>= 2.0, < 3.6)
       json
       logger
@@ -94,19 +94,19 @@ GEM
       rackup
       rake (~> 13.0)
       zeitwerk (~> 2.6)
-    hashdiff (1.2.1)
+    hashdiff (1.3.0)
     http-2 (1.3.0)
-    httpx (1.9.0)
+    httpx (1.9.2)
       http-2 (>= 1.2.0)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
-    io-console (0.9.4)
-    irb (1.18.0)
+    io-console (0.9.5)
+    irb (1.19.0)
       pp (>= 0.6.0)
       prism (>= 1.3.0)
       rdoc (>= 4.0.0)
       reline (>= 0.4.2)
-    json (3.1.0)
+    json (3.2.0)
     language_server-protocol (3.17.0.6)
     library_stdnums (1.6.0)
     lint_roller (1.1.0)
@@ -130,19 +130,19 @@ GEM
     net-protocol (0.4.0)
       timeout
     nio4r (2.7.5)
-    nokogiri (1.19.5)
+    nokogiri (1.19.7)
       mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
-    nokogiri (1.19.5-aarch64-linux-gnu)
+    nokogiri (1.19.7-aarch64-linux-gnu)
       racc (~> 1.4)
-    nokogiri (1.19.5-arm64-darwin)
+    nokogiri (1.19.7-arm64-darwin)
       racc (~> 1.4)
-    nokogiri (1.19.5-x86_64-linux-gnu)
+    nokogiri (1.19.7-x86_64-linux-gnu)
       racc (~> 1.4)
     ostruct (0.6.3)
     pairing_heap (3.1.3)
     parallel (2.3.0)
-    parser (3.3.12.0)
+    parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
     pastel (0.8.0)
@@ -158,11 +158,11 @@ GEM
       method_source (~> 1.0)
       reline (>= 0.6.0)
     public_suffix (7.1.0)
-    puma (8.0.2)
+    puma (8.1.3)
       nio4r (~> 2.0)
     racc (1.8.1)
     rack (3.2.9)
-    rack-protection (4.2.1)
+    rack-protection (4.2.2)
       base64 (>= 0.1.0)
       logger (>= 1.6.0)
       rack (>= 3.0.0, < 4)
@@ -186,7 +186,7 @@ GEM
       tsort
     redis-client (0.31.0)
       connection_pool
-    regexp_parser (2.13.1)
+    regexp_parser (2.13.4)
     reline (0.7.0)
       io-console (~> 0.5)
     rexml (3.4.4)
@@ -198,12 +198,12 @@ GEM
       rspec-core (~> 3.13.0)
       rspec-expectations (~> 3.13.0)
       rspec-mocks (~> 3.13.0)
-    rspec-core (3.13.6)
+    rspec-core (3.13.7)
       rspec-support (~> 3.13.0)
-    rspec-expectations (3.13.5)
+    rspec-expectations (3.13.6)
       diff-lcs (>= 1.2.0, < 2.0)
       rspec-support (~> 3.13.0)
-    rspec-mocks (3.13.8)
+    rspec-mocks (3.13.9)
       diff-lcs (>= 1.2.0, < 2.0)
       rspec-support (~> 3.13.0)
     rspec-sidekiq (5.3.0)
@@ -211,7 +211,7 @@ GEM
       rspec-expectations (~> 3.0)
       rspec-mocks (~> 3.0)
       sidekiq (>= 5, < 9)
-    rspec-support (3.13.7)
+    rspec-support (3.13.8)
     rubocop (1.91.0)
       json (>= 2.3)
       language_server-protocol (~> 3.17.0.2)
@@ -223,9 +223,11 @@ GEM
       rubocop-ast (>= 1.49.0, < 2.0)
       ruby-progressbar (~> 1.7)
       unicode-display_width (>= 2.4.0, < 4.0)
-    rubocop-ast (1.50.0)
+    rubocop-ast (1.54.0)
+      ast (~> 2.4)
       parser (>= 3.3.7.2)
-      prism (~> 1.7)
+      prism (>= 1.7)
+      racc
     rubocop-performance (1.26.1)
       lint_roller (~> 1.1)
       rubocop (>= 1.75.0, < 2.0)
@@ -241,7 +243,7 @@ GEM
       ostruct
     ruby-progressbar (1.13.0)
     securerandom (0.4.1)
-    sequel (5.109.0)
+    sequel (5.110.0)
       bigdecimal
     sidekiq (8.1.7)
       connection_pool (>= 3.0.0)
@@ -251,11 +253,11 @@ GEM
       redis-client (>= 0.29.0)
     simplecov (1.3.2)
     simplecov-lcov (0.9.0)
-    sinatra (4.2.1)
+    sinatra (4.2.2)
       logger (>= 1.6.0)
       mustermann (~> 3.0)
       rack (>= 3.0.0, < 4)
-      rack-protection (= 4.2.1)
+      rack-protection (= 4.2.2)
       rack-session (>= 2.0.0, < 3)
       tilt (~> 2.0)
     solr_cursorstream (0.2.0)
@@ -285,7 +287,7 @@ GEM
     tilt (2.9.0)
     timecop (0.9.11)
     timeout (0.6.1)
-    trilogy (2.13.1)
+    trilogy (2.13.3)
       bigdecimal
     tsort (0.2.0)
     tty-color (0.6.0)
@@ -304,12 +306,12 @@ GEM
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
     uri (1.1.2)
-    webmock (3.34.0)
+    webmock (4.0.0)
       addressable (>= 2.8.0)
-      crack (>= 0.3.2)
+      crack (>= 0.4.6)
       hashdiff (>= 0.4.0, < 2.0.0)
     wisper (2.0.1)
-    yard (0.9.45)
+    yard (0.9.46)
     zeitwerk (2.8.3)
     zinzout (0.1.3)
       ostruct
@@ -360,4 +362,4 @@ DEPENDENCIES
   zinzout
 
 BUNDLED WITH
-  4.0.23
+  4.1.1

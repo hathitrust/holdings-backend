@@ -19,6 +19,8 @@ RSpec.shared_context "with tables for holdings" do
   def insert_htitem(htitem)
     new_htitem_attrs = {
       htid: htitem.item_id,
+      namespace: htitem.item_id.split(".", 2)[0],
+      id: htitem.item_id.split(".", 2)[1],
       bib_num: htitem.ht_bib_key,
       rights_code: htitem.rights,
       access: htitem.access == "allow",
