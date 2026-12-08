@@ -46,7 +46,7 @@ class AlmaHoldingsXmlParser
       @errors[e.message.to_s] += 1
     end
 
-    print_errors
+    print_errors_and_warnings
     output_files.values.each { |f| f.close }
   end
 
@@ -74,7 +74,13 @@ class AlmaHoldingsXmlParser
     file
   end
 
-  def print_errors
+  def print_errors_and_warnings
+    if @warnings.any?
+      warn "Warning log uploaded to Dropbox:"
+      @warnings.each do |warning|
+        warn warning
+      end
+    end
     if @errors.any?
       warn "Errors caught:"
       @errors.each do |etype, count|

@@ -90,7 +90,11 @@ RSpec.describe AlmaHoldingsXmlParser do
         files: [bogus_mon, input_ser],
         output_dir: ENV["TEST_TMP"]
       )
-      parser.run
+      expect {
+        parser.run
+      }.to output(
+        match(/warning log/i)
+      ).to_stderr
       expect(parser.warnings.count).to eq(1)
       # Warning includes 'truncated' with the 008 value and the local id.
       expect(parser.warnings.first).to match(/23122585710008266/)

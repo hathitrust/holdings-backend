@@ -24,7 +24,7 @@ class AlmaHoldings
 
   # When there are truncated 008 fields, logs these to a text file and uploads to
   # member's remote directory in the same way as is done with scrub logs.
-  WARNINGS_FILE_NAME = "XML_parser_warnings.txt"
+  WARNINGS_FILE_NAME = "XML_parser_warnings.log"
 
   # remote_directory is for testing/debugging
   def initialize(organization:, remote_directory: nil)
@@ -150,7 +150,7 @@ class AlmaHoldings
 
   private
 
-  # Write warnings from the parser to "XML_parser_warnings.txt" and upload to remote.
+  # Write warnings from the parser to "XML_parser_warnings.log" and upload to remote.
   def upload_warnings(warnings)
     Services.logger.info "writing and uploading warnings"
     path = File.join(local_directory, WARNINGS_FILE_NAME)
