@@ -10,7 +10,7 @@ require "date"
 # and the DataFields 035 and ITM.
 
 class AlmaHoldingsXmlParser
-  attr_reader :organization, :files, :output_dir, :output_files, :record_count, :errors
+  attr_reader :organization, :files, :output_dir, :output_files, :record_count, :errors, :warnings
 
   def initialize(organization:, files:, output_dir: Settings.local_report_path)
     @organization = organization
@@ -18,6 +18,7 @@ class AlmaHoldingsXmlParser
     @output_dir = output_dir
     @record_count = 0
     @errors = {}
+    @warnings = []
     @output_files = {}
   end
 
@@ -38,12 +39,14 @@ class AlmaHoldingsXmlParser
       else
         raise ArgumentError, "unexpected item type #{ht_record.item_type}"
       end
+      # Add any warnings for this record
+      @warnings += ht_record.warnings
     rescue ArgumentError => e
       @errors[e.message.to_s] ||= 0
       @errors[e.message.to_s] += 1
     end
 
-    print_errors
+    print_errors_and_warnings
     output_files.values.each { |f| f.close }
   end
 
@@ -71,7 +74,13 @@ class AlmaHoldingsXmlParser
     file
   end
 
-  def print_errors
+  def print_errors_and_warnings
+    if @warnings.any?
+      warn "Warning log uploaded to Dropbox:"
+      @warnings.each do |warning|
+        warn warning
+      end
+    end
     if @errors.any?
       warn "Errors caught:"
       @errors.each do |etype, count|
@@ -88,8 +97,11 @@ end
 
 # A HTRecord has a marc record and knows how to turn it into a tsv string.
 class HTRecord
+  attr_reader :warnings
+
   def initialize(marc_record)
     @marc_record = marc_record # ... a Marc::Record!
+    @warnings = []
   end
 
   def to_mon_tsv
@@ -118,7 +130,7 @@ class HTRecord
     if @marc_record["035"]
       @oclc = @marc_record["035"]["a"].strip
     else
-      raise ArgumentError, "Record rejected for missing 035a (ocn): #{@record}"
+      raise ArgumentError, "Record rejected for missing 035a (ocn): #{@marc_record}"
     end
   end
 
@@ -167,6 +179,11 @@ class HTRecord
 
     str_val = @marc_record["008"].value.downcase
 
+    # Record a warning and assume `false` if the 008 is truncated at or before position 28.
+    if str_val.length <= 28
+      warnings << "warning: truncated 008 for local_id #{local_id}: '#{str_val}'"
+      return false
+    end
     pubplace_008 = str_val[15, 3]
     govpub_008 = str_val[28]
 

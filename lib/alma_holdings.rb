@@ -22,6 +22,10 @@ require "utils/tar"
 class AlmaHoldings
   attr_reader :file_transfer, :organization, :remote_directory
 
+  # When there are truncated 008 fields, logs these to a text file and uploads to
+  # member's remote directory in the same way as is done with scrub logs.
+  WARNINGS_FILE_NAME = "XML_parser_warnings.log"
+
   # remote_directory is for testing/debugging
   def initialize(organization:, remote_directory: nil)
     @organization = organization
@@ -56,6 +60,9 @@ class AlmaHoldings
     parsed_files.each_key do |key|
       Services.logger.info "uploading TSV #{parsed_files[key].path} to remote dir #{remote_directory}"
       upload(path: parsed_files[key].path)
+    end
+    if parser.warnings.count.positive?
+      upload_warnings(parser.warnings)
     end
     Services.logger.info "cleaning up local directory #{local_directory}"
   rescue => err
@@ -139,5 +146,19 @@ class AlmaHoldings
 
   def local_directory
     @local_directory ||= Dir.mktmpdir("alma")
+  end
+
+  private
+
+  # Write warnings from the parser to "XML_parser_warnings.log" and upload to remote.
+  def upload_warnings(warnings)
+    Services.logger.info "writing and uploading warnings"
+    path = File.join(local_directory, WARNINGS_FILE_NAME)
+    File.open(path, "w") do |file|
+      warnings.each do |warning|
+        file.puts(warning.to_s)
+      end
+    end
+    upload(path: path)
   end
 end
