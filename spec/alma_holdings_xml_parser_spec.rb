@@ -334,6 +334,13 @@ RSpec.describe HTRecord do
         described_class.new(marc_record).govdoc
       }.to raise_error(StandardError)
     end
+
+    it "returns 0 for truncated 008" do
+      # Need the 001 so the warning can include local id
+      serial << MARC::ControlField.new("001", "001")
+      serial << MARC::ControlField.new("008", "123456")
+      expect(described_class.new(serial).govdoc).to eq("0")
+    end
   end
 
   describe "#is_us_govdoc?" do
@@ -356,6 +363,13 @@ RSpec.describe HTRecord do
       expect {
         described_class.new(marc_record).is_us_govdoc?
       }.to raise_error(StandardError)
+    end
+
+    it "rejects truncated 008" do
+      # Need the 001 so the warning can include local id
+      serial << MARC::ControlField.new("001", "001")
+      serial << MARC::ControlField.new("008", "123456")
+      expect(described_class.new(serial).is_us_govdoc?).to eq(false)
     end
   end
 
