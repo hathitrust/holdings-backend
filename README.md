@@ -1,9 +1,8 @@
+[![Run Tests](https://github.com/hathitrust/holdings-backend/actions/workflows/tests.yml/badge.svg)](https://github.com/hathitrust/holdings-backend/actions/workflows/tests.yml)
+[![Coverage Status](https://coveralls.io/repos/github/hathitrust/holdings-backend/badge.svg?branch=main)](https://coveralls.io/github/hathitrust/holdings-backend?branch=main)
+[![Ruby Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://github.com/testdouble/standard)
+
 # Print Holdings persistent data store
-
-
-
-![Build Status](https://github.com/hathitrust/holdings-backend/workflows/Docker%20Build/badge.svg)
-
 
 ## Prerequisites / Setup
 
