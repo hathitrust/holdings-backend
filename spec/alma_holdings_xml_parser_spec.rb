@@ -64,6 +64,39 @@ RSpec.describe AlmaHoldingsXmlParser do
         .and(match(/missing 035a/))
       ).to_stderr
     end
+
+    it "generates a warning for a truncated 008" do
+      bogus_mon = File.join(ENV["TEST_TMP"], "bogus_mon.xml")
+      bogus_xml = <<~XML
+        <collection>
+          <record>
+            <leader>03378cam a2200541 a 4500</leader>
+            <controlfield tag="008">070823</controlfield>
+            <controlfield tag="001">9916110863808266</controlfield>
+            <datafield tag="ITM" ind1=" " ind2=" ">
+              <subfield code="c">FRAGILE</subfield>
+              <subfield code="d">23122585710008266</subfield>
+              <subfield code="k">MISSING</subfield>
+            </datafield>
+            <datafield tag="035" ind1=" " ind2=" ">
+              <subfield code="a">(OCoLC)168716551</subfield>
+            </datafield>
+          </record>
+        </collection>
+      XML
+      File.write(bogus_mon, bogus_xml, mode: "w+")
+      parser = described_class.new(
+        organization: organization,
+        files: [bogus_mon, input_ser],
+        output_dir: ENV["TEST_TMP"]
+      )
+      parser.run
+      expect(parser.warnings.count).to eq(1)
+      # Warning includes 'truncated' with the 008 value and the local id.
+      expect(parser.warnings.first).to match(/23122585710008266/)
+        .and match("070823")
+        .and match("truncated")
+    end
   end
 end
 

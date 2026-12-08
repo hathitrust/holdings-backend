@@ -47,6 +47,17 @@ RSpec.describe AlmaHoldings do
       }.to raise_error(StandardError)
       expect(File.directory?(local_dir)).to eq(false)
     end
+
+    it "uploads warnings (e.g. 008 truncation)" do
+      FileUtils.cp(fixture("exlibris_ser_in.tar.gz"), remote_directory)
+      FileUtils.cp(fixture("exlibris_mon_truncated_008.xml"), remote_directory)
+      holdings.run
+      expect(
+        File.exist?(
+          File.join(remote_directory, described_class::WARNINGS_FILE_NAME)
+        )
+      ).to eq(true)
+    end
   end
 
   describe "#cleanup" do
