@@ -127,11 +127,12 @@ class HTRecord
   end
 
   def oclc
-    if @marc_record["035"]
-      @oclc = @marc_record["035"]["a"].strip
-    else
-      raise ArgumentError, "Record rejected for missing 035a (ocn): #{@marc_record}"
-    end
+    # Iterate 035s until we get one with an "a".
+    # The lambda is `find`'s seldom-used `ifnone` parameter.
+    field = @marc_record.fields("035").find(
+      lambda { raise ArgumentError, "Record rejected for missing 035a (ocn): #{@marc_record}" }
+    ) { |field| field["a"] }
+    field["a"].strip
   end
 
   def local_id
