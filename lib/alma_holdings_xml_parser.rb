@@ -127,7 +127,8 @@ class HTRecord
   end
 
   def oclc
-    # Iterate 035s until we get one with an "a"
+    # Iterate 035s until we get one with an "a".
+    # The lambda is `find`'s seldom-used `ifnone` parameter.
     field = @marc_record.fields("035").find(
       lambda { raise ArgumentError, "Record rejected for missing 035a (ocn): #{@marc_record}" }
     ) { |field| field["a"] }
