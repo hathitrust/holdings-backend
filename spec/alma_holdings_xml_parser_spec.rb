@@ -178,6 +178,13 @@ RSpec.describe HTRecord do
         described_class.new(marc_record).oclc
       }.to raise_error(StandardError)
     end
+
+    it "returns the first 035a when there are multiple 035 fields" do
+      marc_record << MARC::DataField.new("035", " ", " ", ["z", "(OCoLC)141384330"])
+      marc_record << MARC::DataField.new("035", " ", " ", ["a", "(OCoLC)176861837"], ["z", "(OCoLC)141384330"])
+      marc_record << MARC::DataField.new("035", " ", " ", ["a", "(OCoLC)ocn176861837"])
+      expect(described_class.new(marc_record).oclc).to eq("(OCoLC)176861837")
+    end
   end
 
   describe "#local_id" do
