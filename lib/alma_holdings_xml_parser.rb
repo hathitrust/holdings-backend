@@ -131,7 +131,7 @@ class HTRecord
     # The lambda is `find`'s seldom-used `ifnone` parameter.
     field = @marc_record.fields("035").find(
       lambda { raise ArgumentError, "Record rejected for missing 035a (ocn): #{@marc_record}" }
-    ) { |field| field["a"] }
+    ) { |field| field["a"].to_s.strip != "" }
     field["a"].strip
   end
 
