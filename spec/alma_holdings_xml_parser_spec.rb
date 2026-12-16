@@ -173,10 +173,32 @@ RSpec.describe HTRecord do
       expect(described_class.new(marc_record).oclc).to eq("(OCoLC)03754656")
     end
 
-    it "raises if there is no 035|a" do
-      expect {
-        described_class.new(marc_record).oclc
-      }.to raise_error(StandardError)
+    context "with no 035a" do
+      it "raises ArgumentError if there is no 035 at all" do
+        expect {
+          described_class.new(marc_record).oclc
+        }.to raise_error(ArgumentError, /missing 035a/)
+      end
+
+      it "raises ArgumentError if there is no 035a among other subfields" do
+        marc_record << MARC::DataField.new("035", " ", " ", ["z", "(OCoLC)141384330"])
+        expect {
+          described_class.new(marc_record).oclc
+        }.to raise_error(ArgumentError, /missing 035a/)
+      end
+    end
+
+    it "ignores empty 035a fields" do
+      marc_record << MARC::DataField.new("035", " ", " ", ["a", ""])
+      marc_record << MARC::DataField.new("035", " ", " ", ["a", "(OCoLC)176861837"])
+      expect(described_class.new(marc_record).oclc).to eq("(OCoLC)176861837")
+    end
+
+    it "returns the first 035a when there are multiple 035 fields" do
+      marc_record << MARC::DataField.new("035", " ", " ", ["z", "(OCoLC)141384330"])
+      marc_record << MARC::DataField.new("035", " ", " ", ["a", "(OCoLC)176861837"], ["z", "(OCoLC)141384330"])
+      marc_record << MARC::DataField.new("035", " ", " ", ["a", "(OCoLC)ocn176861837"])
+      expect(described_class.new(marc_record).oclc).to eq("(OCoLC)176861837")
     end
   end
 
